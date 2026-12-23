@@ -18,6 +18,10 @@ public class Client {
         this.name = name;
     }
 
+    public HashMap<Item, Integer> getProducts() {
+        return products;
+    }
+
     public void addItem(Item item, int quantity) {
         if (products.containsKey(item)) {
             products.put(item, products.get(item) + quantity);
