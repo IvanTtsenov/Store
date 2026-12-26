@@ -1,7 +1,8 @@
 package org.informatics;
 
+import org.informatics.exceptions.NotEnoughStockException;
+
 import java.math.BigDecimal;
-import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
@@ -11,22 +12,22 @@ public class Main {
         Store store = new Store("My Store");
         store.addItem(bread, 20);
         store.addItem(milk, 10);
-        store.addItem(bread, 5);    // should become 25, not 5
-
-        Client ivan = new Client("Ivan");
-        ivan.addItem(bread, 2);
-        ivan.addItem(milk, 1);
-        ivan.addItem(bread, 3);     // should become 5
+        store.addItem(bread, 5);
 
         System.out.println("Before: " + store);
+
+        Client ivan = new Client("Ivan");
+        ivan.buyItem(store, bread, 2);
+        ivan.buyItem(store, milk, 1);
+        ivan.buyItem(store, bread, 3);     // Ivan now has 5 bread
+
         System.out.println(ivan);
+        System.out.println("After: " + store);   // bread 20, milk 9
 
-        for (Map.Entry<Item, Integer> entry : ivan.getProducts().entrySet()) {
-            store.sell(entry.getKey(), entry.getValue());
+        try {
+            ivan.buyItem(store, milk, 100);
+        } catch (NotEnoughStockException e) {
+            System.out.println(e.getMessage());
         }
-
-        System.out.println("After: " + store);
-
-        store.sell(milk, 100);      // should print "Not enough Milk"
     }
 }

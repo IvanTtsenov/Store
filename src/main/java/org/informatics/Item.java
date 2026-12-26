@@ -3,12 +3,12 @@ package org.informatics;
 import java.math.BigDecimal;
 
 public class Item {
-    private  String name;
-    private  BigDecimal price;
+    private String name;
+    private BigDecimal price;
 
     public Item(String name, BigDecimal price) {
-        this.name = name;
-        this.price = price;
+        setName(name);
+        setPrice(price);
     }
 
     public String getName() {
@@ -20,10 +20,16 @@ public class Item {
     }
 
     public void setName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
         this.name = name;
     }
 
     public void setPrice(BigDecimal price) {
+        if (price == null || price.compareTo(BigDecimal.valueOf(0)) < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
         this.price = price;
     }
 

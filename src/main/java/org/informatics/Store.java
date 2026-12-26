@@ -4,7 +4,7 @@ import java.util.HashMap;
 
 public class Store {
     private String name;
-    private  HashMap<Item, Integer> inventory = new HashMap<>();
+    private HashMap<Item, Integer> inventory = new HashMap<>();
 
     public Store(String name) {
         this.name = name;
@@ -18,7 +18,14 @@ public class Store {
         this.name = name;
     }
 
-    public void addItem(Item item, int quantity) {
+    public synchronized void addItem(Item item, int quantity) {
+        if (item == null) {
+            throw new IllegalArgumentException("Item cannot be null");
+        }
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
+
         if (inventory.containsKey(item)) {
             inventory.put(item, inventory.get(item) + quantity);
         } else {
@@ -26,14 +33,12 @@ public class Store {
         }
     }
 
-    public synchronized void sell(Item item, int qty) {
-        int available = inventory.getOrDefault(item, 0);
+    public int getQuantity(Item item) {
+        return inventory.getOrDefault(item, 0);
+    }
 
-        if (available >= qty) {
-            inventory.put(item, available - qty);
-        } else {
-            System.out.println("Not enough " + item.getName());
-        }
+    public void setQuantity(Item item, int quantity) {
+        inventory.put(item, quantity);
     }
 
     public void printStock() {
